@@ -1,6 +1,6 @@
 (function(){
 var T={ru:{
-nav_beyond:"За пределами шаблона",d3t:"03 — За пределами шаблона",d3d:"Индивидуальные решения без привязки к готовым шаблонам. Преобразование существующих сайтов, новые визуальные концепции, нестандартные блоки, функции, интеграции и сезонное оформление. Вы задаёте направление — мы подбираем способ реализации.",open3:"Попробовать самому",e_free:"Мы рассматриваем индивидуальные пожелания, оцениваем техническую реализуемость и предлагаем подходящий способ реализации. Возможности, сроки и стоимость согласовываются после обсуждения задачи.",
+nav_beyond:"За пределами шаблона",d3t:"За пределами шаблона",d3d:"Индивидуальные решения без привязки к готовым шаблонам. Преобразование существующих сайтов, новые визуальные концепции, нестандартные блоки, функции, интеграции и сезонное оформление. Вы задаёте направление — мы подбираем способ реализации.",open3:"Попробовать самому",e_free:"Мы рассматриваем индивидуальные пожелания, оцениваем техническую реализуемость и предлагаем подходящий способ реализации. Возможности, сроки и стоимость согласовываются после обсуждения задачи.",
 nav_features:"Возможности",nav_examples:"Примеры",nav_process:"Как работаем",nav_about:"О LANIVERSE",nav_contact:"Контакты",
 h1:"Создаём цифровые пространства для ваших идей",
 lead:"Сайты, интеграции и полезные инструменты — с продуманным дизайном и функциональностью под вашу задачу.",
@@ -30,7 +30,7 @@ foot:"Сайты и цифровые решения",
 title:"LANIVERSE — цифровые пространства для ваших идей",
 desc:"LANIVERSE — небольшая независимая digital-практика: сайты, интеграции, Telegram-боты и автоматизация с продуманным дизайном."},
 en:{
-nav_beyond:"Beyond the frame",d3t:"03 — Beyond the Frame",d3d:"Custom solutions without ties to ready-made templates. Redesigning existing sites, new visual concepts, non-standard blocks, features, integrations and seasonal themes. You set the direction — we find the way to build it.",open3:"Try it yourself",e_free:"We consider individual requests, assess technical feasibility and suggest a suitable way to build them. Possibilities, timeline and cost are agreed after we discuss your task.",
+nav_beyond:"Beyond the frame",d3t:"Beyond the Frame",d3d:"Custom solutions without ties to ready-made templates. Redesigning existing sites, new visual concepts, non-standard blocks, features, integrations and seasonal themes. You set the direction — we find the way to build it.",open3:"Try it yourself",e_free:"We consider individual requests, assess technical feasibility and suggest a suitable way to build them. Possibilities, timeline and cost are agreed after we discuss your task.",
 nav_features:"Capabilities",nav_examples:"Examples",nav_process:"Process",nav_about:"About",nav_contact:"Contact",
 h1:"We build digital spaces for your ideas",
 lead:"Websites, integrations and useful tools — thoughtfully designed and shaped around your task.",
