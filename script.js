@@ -1,5 +1,6 @@
 (function(){
 var T={ru:{
+nav_beyond:"За пределами шаблона",d3t:"03 — За пределами шаблона",d3d:"Индивидуальные решения без привязки к готовым шаблонам. Преобразование существующих сайтов, новые визуальные концепции, нестандартные блоки, функции, интеграции и сезонное оформление. Вы задаёте направление — мы подбираем способ реализации.",open3:"Попробовать самому",e_free:"Мы рассматриваем индивидуальные пожелания, оцениваем техническую реализуемость и предлагаем подходящий способ реализации. Возможности, сроки и стоимость согласовываются после обсуждения задачи.",
 nav_features:"Возможности",nav_examples:"Примеры",nav_process:"Как работаем",nav_about:"О LANIVERSE",nav_contact:"Контакты",
 h1:"Создаём цифровые пространства для ваших идей",
 lead:"Сайты, интеграции и полезные инструменты — с продуманным дизайном и функциональностью под вашу задачу.",
@@ -10,7 +11,7 @@ f2t:"Интеграции и автоматизация",f2d:"Подключен
 f3t:"Боты и функциональность",f3d:"Telegram-боты, формы заявок и обратной связи, связка сайта с ботом.",
 f4t:"Доработка и редизайн",f4d:"Обновим внешний вид существующего сайта, исправим недочёты, добавим новые функции.",
 f_note:"Возможны формы заявок, уведомления, подключение внешних сервисов, API, Telegram-ботов и интеграции между сайтом и ботом. Техническая возможность и стоимость каждой интеграции определяются после обсуждения задачи.",
-e_title:"Примеры возможностей",e_sub:"Два разных визуальных направления: от спокойного и светлого до тёмного и контрастного.",
+e_title:"Примеры возможностей",e_sub:"Три направления: спокойное и светлое, тёмное и контрастное, а также интерактивная демонстрация свободы выбора.",
 d1t:"Светлое направление",d1d:"Спокойная, воздушная и атмосферная стилистика с мягкими оттенками и свободной композицией.",
 d2t:"Тёмное направление",d2d:"Контрастная, выразительная стилистика: глубокий фон, чёткие линии и яркие акценты.",
 open:"Открыть сайт",
@@ -29,6 +30,7 @@ foot:"Сайты и цифровые решения",
 title:"LANIVERSE — цифровые пространства для ваших идей",
 desc:"LANIVERSE — небольшая независимая digital-практика: сайты, интеграции, Telegram-боты и автоматизация с продуманным дизайном."},
 en:{
+nav_beyond:"Beyond the frame",d3t:"03 — Beyond the Frame",d3d:"Custom solutions without ties to ready-made templates. Redesigning existing sites, new visual concepts, non-standard blocks, features, integrations and seasonal themes. You set the direction — we find the way to build it.",open3:"Try it yourself",e_free:"We consider individual requests, assess technical feasibility and suggest a suitable way to build them. Possibilities, timeline and cost are agreed after we discuss your task.",
 nav_features:"Capabilities",nav_examples:"Examples",nav_process:"Process",nav_about:"About",nav_contact:"Contact",
 h1:"We build digital spaces for your ideas",
 lead:"Websites, integrations and useful tools — thoughtfully designed and shaped around your task.",
@@ -39,7 +41,7 @@ f2t:"Integrations and automation",f2d:"Connecting external services and APIs, no
 f3t:"Bots and functionality",f3d:"Telegram bots, request and contact forms, and a link between your site and a bot.",
 f4t:"Updates and redesign",f4d:"We refresh the look of an existing site, fix rough edges and add new features.",
 f_note:"Request forms, notifications, external services, APIs, Telegram bots and site-to-bot integrations are all possible. Technical feasibility and cost of each integration are confirmed after we discuss your task.",
-e_title:"Examples of what's possible",e_sub:"Two different visual directions: from calm and light to dark and high-contrast.",
+e_title:"Examples of what's possible",e_sub:"Three directions: calm and light, dark and high-contrast, and an interactive demo of creative freedom.",
 d1t:"The light direction",d1d:"A calm, airy and atmospheric style with soft tones and a relaxed composition.",
 d2t:"The dark direction",d2d:"A contrasting, expressive style: deep background, sharp lines and bold accents.",
 open:"Open the site",
@@ -62,17 +64,18 @@ function get(){try{return localStorage.getItem("lv-lang")}catch(e){return null}}
 function set(l){try{localStorage.setItem("lv-lang",l)}catch(e){}}
 function apply(l){
  var d=T[l];
- $("[data-i18n]").forEach(function(n){n.textContent=d[n.getAttribute("data-i18n")]});
+ $("[data-i18n]").forEach(function(n){var v=d[n.getAttribute("data-i18n")];if(v!==undefined)n.textContent=v});
  document.documentElement.lang=l;document.title=d.title;
  document.querySelector('meta[name=description]').content=d.desc;
  $(".lang button").forEach(function(b){var on=b.dataset.lang===l;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
 }
 var lang=get();if(!T[lang]){lang=(navigator.language||"").toLowerCase().indexOf("ru")===0?"ru":"ru"}
 apply(lang);
-$(".lang button").forEach(function(b){b.addEventListener("click",function(){lang=b.dataset.lang;set(lang);apply(lang)})});
+window.LV={T:T,apply:apply,lang:function(){return lang},t:function(k){return T[lang][k]||""}};
+$(".lang button").forEach(function(b){b.addEventListener("click",function(){lang=b.dataset.lang;set(lang);apply(lang);document.dispatchEvent(new Event("lvlang"))})});
 // mail: assembled at runtime so the address is not in the page text
 var m=document.getElementById("mail");
-m.addEventListener("click",function(e){e.preventDefault();location.href="mailto:"+["Huntforlicht","gmail.com"].join("@")});
+if(m)m.addEventListener("click",function(e){e.preventDefault();location.href="mailto:"+["Huntforlicht","gmail.com"].join("@")});
 // mobile menu
 var nav=document.getElementById("nav"),bg=document.getElementById("burger");
 function close(){nav.classList.remove("open");bg.setAttribute("aria-expanded","false")}

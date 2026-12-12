@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond the Frame — LANIVERSE</title>
+<meta name="description" content="Интерактивная демонстрация LANIVERSE: меняйте стиль, палитру, структуру и функции условного сайта.">
+<meta name="theme-color" content="#f7f2e8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%232b2d2a'/%3E%3Cpath d='M22 14v32h22' fill='none' stroke='%23c9a45c' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="beyond.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html">LANIVERSE</a>
+  <nav id="nav" aria-label="Menu">
+    <a href="index.html#features" data-i18n="nav_features"></a>
+    <a href="index.html#examples" data-i18n="nav_examples"></a>
+    <a href="beyond.html" class="cur" aria-current="page" data-i18n="nav_beyond"></a>
+    <a href="index.html#process" data-i18n="nav_process"></a>
+    <a href="index.html#about" data-i18n="nav_about"></a>
+    <a href="index.html#contact" data-i18n="nav_contact"></a>
+  </nav>
+  <div class="tools">
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button></div>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+<main>
+<section class="bhero">
+  <div class="wrap">
+    <p class="brand-mark">BEYOND THE FRAME</p>
+    <h1 data-i18n="b_h1"></h1>
+    <p class="lead" data-i18n="b_lead"></p>
+    <p class="note" data-i18n="b_pos"></p>
+  </div>
+</section>
+
+<section class="sec alt lab-sec" id="lab">
+  <div class="wrap">
+    <div class="lab">
+      <aside class="panel">
+        <fieldset><legend data-i18n="p_style"></legend>
+          <div class="chips" id="presets">
+            <button type="button" data-p="minimal" data-i18n="st_min"></button>
+            <button type="button" data-p="bold" data-i18n="st_bold"></button>
+            <button type="button" data-p="future" data-i18n="st_fut"></button>
+            <button type="button" data-p="organic" data-i18n="st_org"></button>
+            <button type="button" data-p="business" data-i18n="st_biz"></button>
+          </div>
+        </fieldset>
+        <fieldset><legend data-i18n="p_pal"></legend>
+          <div class="cols">
+            <label><input type="color" data-c="bg"><span data-i18n="c_bg"></span></label>
+            <label><input type="color" data-c="tx"><span data-i18n="c_tx"></span></label>
+            <label><input type="color" data-c="pri"><span data-i18n="c_pri"></span></label>
+            <label><input type="color" data-c="sec"><span data-i18n="c_sec"></span></label>
+            <label><input type="color" data-c="ac"><span data-i18n="c_ac"></span></label>
+          </div>
+          <button type="button" class="link" id="rpal" data-i18n="reset_pal"></button>
+        </fieldset>
+        <fieldset><legend data-i18n="p_blocks"></legend>
+          <div class="chips" id="blocks">
+            <button type="button" data-b="benefits" aria-pressed="true" data-i18n="bl_ben"></button>
+            <button type="button" data-b="services" aria-pressed="true" data-i18n="bl_srv"></button>
+            <button type="button" data-b="gallery" aria-pressed="false" data-i18n="bl_gal"></button>
+            <button type="button" data-b="faq" aria-pressed="false" data-i18n="bl_faq"></button>
+            <button type="button" data-b="form" aria-pressed="false" data-i18n="bl_frm"></button>
+            <button type="button" data-b="offer" aria-pressed="false" data-i18n="bl_ban"></button>
+          </div>
+        </fieldset>
+        <fieldset><legend data-i18n="p_func"></legend>
+          <button type="button" class="sw" role="switch" aria-checked="true" id="swAnim"><i></i><span data-i18n="sw_anim"></span></button>
+        </fieldset>
+        <fieldset><legend data-i18n="p_season"></legend>
+          <button type="button" class="sw" role="switch" aria-checked="false" id="swNy"><i></i><span data-i18n="sw_ny"></span></button>
+          <p class="hint" data-i18n="season_hint"></p>
+        </fieldset>
+        <button type="button" class="btn ghost" id="rall" data-i18n="reset_all"></button>
+      </aside>
+
+      <div class="stagewrap">
+        <div class="stage" id="stage" data-ny="0">
+          <div class="s-snow" aria-hidden="true"></div>
+          <div class="s-ban" data-ny-only hidden data-i18n="s_ny_banner"></div>
+          <header class="s-nav">
+            <b data-i18n="s_brand"></b>
+            <button type="button" class="s-menu" id="sMenu" aria-expanded="false" aria-controls="sLinks" data-i18n="s_menu"></button>
+            <nav class="s-links" id="sLinks">
+              <a href="#s-benefits" data-t="benefits" data-i18n="s_l1"></a>
+              <a href="#s-services" data-t="services" data-i18n="s_l2"></a>
+              <a href="#s-faq" data-t="faq" data-i18n="s_l3"></a>
+              <a href="#s-form" data-t="form" data-i18n="s_l4"></a>
+            </nav>
+          </header>
+          <section class="s-hero">
+            <h2 data-i18n="s_h"></h2>
+            <p data-i18n="s_p"></p>
+            <button type="button" class="s-btn" id="sBtn" data-i18n="s_btn"></button>
+          </section>
+          <section class="s-blk s-ny" data-ny-only hidden>
+            <h3 data-i18n="s_ny_t"></h3><p data-i18n="s_ny_p"></p>
+          </section>
+          <section class="s-blk" id="s-benefits" data-blk="benefits">
+            <div class="s-grid">
+              <div class="s-item"><h3 data-i18n="s_b1t"></h3><p data-i18n="s_b1p"></p></div>
+              <div class="s-item"><h3 data-i18n="s_b2t"></h3><p data-i18n="s_b2p"></p></div>
+              <div class="s-item"><h3 data-i18n="s_b3t"></h3><p data-i18n="s_b3p"></p></div>
+            </div>
+          </section>
+          <section class="s-blk" id="s-services" data-blk="services">
+            <div class="s-grid">
+              <button type="button" class="s-item flip" aria-expanded="false"><h3 data-i18n="s_v1t"></h3><span class="more" data-i18n="s_vmore"></span><span class="det" data-i18n="s_vd"></span></button>
+              <button type="button" class="s-item flip" aria-expanded="false"><h3 data-i18n="s_v2t"></h3><span class="more" data-i18n="s_vmore"></span><span class="det" data-i18n="s_vd"></span></button>
+              <button type="button" class="s-item flip" aria-expanded="false"><h3 data-i18n="s_v3t"></h3><span class="more" data-i18n="s_vmore"></span><span class="det" data-i18n="s_vd"></span></button>
+            </div>
+          </section>
+          <section class="s-blk" data-blk="gallery" hidden>
+            <h3 data-i18n="s_gal"></h3>
+            <div class="s-gal">
+              <button type="button" class="tile t1" aria-pressed="false"><span class="vh" data-i18n="s_tile"></span> 1</button>
+              <button type="button" class="tile t2" aria-pressed="false"><span class="vh" data-i18n="s_tile"></span> 2</button>
+              <button type="button" class="tile t3" aria-pressed="false"><span class="vh" data-i18n="s_tile"></span> 3</button>
+              <button type="button" class="tile t4" aria-pressed="false"><span class="vh" data-i18n="s_tile"></span> 4</button>
+            </div>
+          </section>
+          <section class="s-blk s-offer" data-blk="offer" hidden>
+            <h3 data-i18n="s_ban"></h3><p data-i18n="s_banp"></p>
+          </section>
+          <section class="s-blk" id="s-faq" data-blk="faq" hidden>
+            <h3 data-i18n="s_faq"></h3>
+            <details><summary data-i18n="s_q1"></summary><p data-i18n="s_a1"></p></details>
+            <details><summary data-i18n="s_q2"></summary><p data-i18n="s_a2"></p></details>
+          </section>
+          <section class="s-blk" id="s-form" data-blk="form" hidden>
+            <h3 data-i18n="s_form"></h3>
+            <form id="sForm" class="s-form">
+              <label><span data-i18n="f_name"></span><input type="text" required autocomplete="off"></label>
+              <label><span data-i18n="f_msg"></span><textarea rows="3" required></textarea></label>
+              <button type="submit" class="s-btn" data-i18n="f_send"></button>
+              <p class="s-ok" id="sOk" role="status"></p>
+            </form>
+          </section>
+          <div class="s-toast" id="toast" role="status" aria-live="polite"></div>
+        </div>
+        <p class="disc-note" data-i18n="b_demo_note"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="ba">
+  <div class="wrap">
+    <h2 data-i18n="ba_title"></h2>
+    <p class="sub" data-i18n="ba_sub"></p>
+    <div class="batabs" role="group">
+      <button type="button" data-v="before" aria-pressed="true" data-i18n="ba_before"></button>
+      <button type="button" data-v="after" aria-pressed="false" data-i18n="ba_after"></button>
+    </div>
+    <div class="bagrid">
+      <div class="mock" id="mock" data-v="before">
+        <h3 data-i18n="m_h"></h3>
+        <p class="mp" data-i18n="m_p"></p>
+        <p class="mbefore"><u data-i18n="m_more"></u></p>
+        <div class="mafter">
+          <ul class="mtags"><li data-i18n="m_t1"></li><li data-i18n="m_t2"></li><li data-i18n="m_t3"></li></ul>
+          <details><summary data-i18n="s_q1"></summary><p data-i18n="s_a1"></p></details>
+          <button type="button" class="s-btn" id="mBtn" data-i18n="m_btn"></button>
+          <p class="s-ok" id="mOk" role="status"></p>
+        </div>
+      </div>
+      <ul class="changes">
+        <li data-i18n="ba_l1"></li><li data-i18n="ba_l2"></li><li data-i18n="ba_l3"></li><li data-i18n="ba_l4"></li><li data-i18n="ba_l5"></li><li data-i18n="ba_l6"></li>
+      </ul>
+    </div>
+    <p class="disc-note" data-i18n="ba_note"></p>
+  </div>
+</section>
+
+<section class="sec dark" id="contact">
+  <div class="wrap contact">
+    <h2 data-i18n="bc_title"></h2>
+    <p class="sub" data-i18n="bc_sub"></p>
+    <div class="btns">
+      <a class="btn main" href="https://t.me/huntlicht" target="_blank" rel="noopener" data-i18n="bc_btn" style="background:var(--ivory);color:var(--ink)"></a>
+      <a class="btn ghost" href="index.html" data-i18n="bc_back"></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><span>© <span id="yr"></span> LANIVERSE</span><span data-i18n="foot"></span></footer>
+<script src="script.js"></script>
+<script src="beyond.js"></script>
+</body>
+</html>
